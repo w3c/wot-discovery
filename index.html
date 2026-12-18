@@ -485,7 +485,7 @@ img.wot-diagram {
 		<li><span class="rfc2119-assertion" id="discoverer-td-identify">
 			A Discoverer MUST be able to identify whether a TD fetched from an 
 			Introduction URL has <a href="#exploration-td-type-thingdirectory">Thing Directory</a>
-            or <a href="#exploration-td-type-thingdirectory">Thing Link</a> type.</span>
+            or <a href="#exploration-td-type-thinglink">Thing Link</a> type.</span>
 			This implies that the Discoverer needs to be able
 			to check the <code>@type</code> field and make this distinction.
 
@@ -505,14 +505,14 @@ img.wot-diagram {
 			might be prohibitively expensive.  
 		</li>
 		<li><span class="rfc2119-assertion" id="discoverer-fetch-links">
-			A Discoverer MAY fetch source TDs from the targets of the links in a <a href="#exploration-td-type-thingdirectory">Thing Link</a>
+			A Discoverer MAY fetch source TDs from the targets of the links in a <a href="#exploration-td-type-thinglink">Thing Link</a>
 			described in its initial set of TDs and add them into the set of TD results.</span>
 			This only adds the results of fetching TDs from a Thing Link to the set of
 			results. These new results do not delete the original TD describing the Thing Link. 
 			A Discoverer implementation can decide whether or not to fetch the targets of Thing Links.
 		</li>
 		<li><span class="rfc2119-assertion" id="discoverer-fetch-iteration">
-			A Discoverer MAY fetch additional TDs iteratively from any <a href="#exploration-td-type-thingdirectory">Thing Link</a> or
+			A Discoverer MAY fetch additional TDs iteratively from any <a href="#exploration-td-type-thinglink">Thing Link</a> or
 			Exploration mechanism described in its set of TDs and add them into the set of TD results.</span>
 			This only adds the results of fetching TDs from an Exploration mechanism to the set of
 			results. These new results do not delete the original TD describing the Exploration mechanism. 
@@ -539,7 +539,7 @@ img.wot-diagram {
         </ul>
 	<p>
 	The above process supports a way to let Directories reference other Directories without duplicating their TDs: 
-	a Directory wanting to reference other Directories should include a <a href="#exploration-td-type-thingdirectory">Thing Link</a> with a "describedby" relation to the
+	a Directory wanting to reference other Directories should include a <a href="#exploration-td-type-thinglink">Thing Link</a> with a "describedby" relation to the
 	TD of the other Directory service.  Then the above process would expand the Thing Link to obtain the actual TD of the Directory, 
 	and then (optionally) use the appropriate Directory affordance to access the contents of the linked Directory.
 	Note that such a Thing Link points at the TD of the Directory, not at the Directory itself.  These
